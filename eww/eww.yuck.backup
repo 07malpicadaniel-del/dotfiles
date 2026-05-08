@@ -1,0 +1,52 @@
+;; --- POLLERS PARA EL PANEL DERECHO ---
+(defpoll clima_status :interval "1h" "curl -s 'wttr.in/Veracruz?format=%t+%C' || echo 'Clima N/A'")
+(defpoll musica_status :interval "1s" "playerctl metadata --format '{{title}} - {{artist}}' || echo 'Sin Reproducción'")
+
+;; --- VENTANA PANEL DERECHO ---
+(defwindow panel_derecho
+    :monitor 0
+    :geometry (geometry :x "20px" :y "0%" :width "580px" :height "90%" :anchor "right center")
+    :stacking "bottom"
+    (box :orientation "v" :space-evenly false :class "panel_lateral"
+        ;; Sección 1: Clima y Estado
+        (box :orientation "v" :class "seccion_clima"
+            (label :class "titulo_seccion" :text "ESTADO ATMOSFÉRICO")
+            (label :class "clima_info" :text clima_status))
+        
+        ;; Sección 2: Reproductor de Medios
+        (box :orientation "v" :class "seccion_musica"
+            (label :class "titulo_seccion" :text "SISTEMA DE AUDIO")
+            (label :class "musica_info" :text musica_status)
+            (box :orientation "h" :halign "center" :spacing 30
+                (button :onclick "playerctl previous" "󰒮")
+                (button :onclick "playerctl play-pause" "󰐊")
+                (button :onclick "playerctl next" "󰒭")))
+
+        ;; Sección 3: Agenda / Próximos Pasos
+        (box :orientation "v" :class "seccion_agenda"
+            (label :class "titulo_seccion" :text "NÚCLEO DE TAREAS")
+            (label :class "agenda_item" :text "• Revisar módulos de BOB")
+            (label :class "agenda_item" :text "• Optimización Zuvey OS")
+            (label :class "agenda_item" :text "• Despliegue en Sertra SaaS"))))
+;; ==========================================
+;; VARIABLES Y ENCUESTADORES (POLLERS)
+;; ==========================================
+(defpoll time :interval "1s" "date '+%H:%M'")
+(defpoll date :interval "10m" "date '+%A, %d de %B'")
+
+;; ==========================================
+;; WIDGETS PRINCIPALES
+;; ==========================================
+
+;; --- RELOJ CENTRAL (ESPACIO 1) ---
+(defwindow reloj_central
+    :monitor 0
+    :geometry (geometry :x "0%" :y "-10%" :width "100%" :height "300px" :anchor "center")
+    :stacking "bottom"
+    :exclusive false
+    (box :orientation "v" :space-evenly false :halign "center" :valign "center"
+        (label :class "hora" :text time)
+        (label :class "fecha" :text date)
+        (label :class "leika_brand" :text "LEIKA WORKSTATION // ONLINE")))
+
+

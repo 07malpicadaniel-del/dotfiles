@@ -1,0 +1,54 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    background-color: transparent;
+    color: #888888;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.active {
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+#clock,
+#cpu,
+#memory,
+#custom-gpu,
+#pulseaudio,
+#network,
+#bluetooth,
+#tray {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+/* Telemetría resaltada con gris suave */
+#cpu, #memory, #custom-gpu {
+    color: #cccccc;
+    font-weight: bold;
+}
+
+#tray {
+    margin-right: 10px;
+}

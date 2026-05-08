@@ -1,0 +1,18 @@
+show=drun
+prompt=Buscar aplicación...
+filter_rate=100
+allow_markup=true
+no_actions=true
+halign=fill
+orientation=vertical
+content_halign=fill
+label_wrap=off
+lines=10
+width=40%
+location=center
+xoffset=0
+yoffset=0
+hide_scroll=true
+allow_images=true
+image_size=24
+

@@ -1,0 +1,74 @@
+(defpoll time :interval "1s" "date '+%H:%M'")
+(defpoll date :interval "10m" "LC_ALL=C date '+%A, %B %d'")
+(defpoll weather_status :interval "1h" "curl -s 'wttr.in/Veracruz?format=%t+%C&lang=en' || echo 'Weather N/A'")
+(defpoll volume_level :interval "1s" :initial "0" "wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2*100)}' | grep -o '[0-9]*' || echo 0")
+(defpoll task_list :interval "2s" :initial "[]" "~/.config/eww/scripts/tasks.sh get")
+
+;; --- MOTORES MULTIMEDIA ---
+(defpoll cover_art :interval "2s" "~/.config/eww/scripts/get_cover.sh")
+(defpoll scroll_song :interval "400ms" "~/.config/eww/scripts/scroll_music.sh")
+
+(defwindow hub_lateral
+    :monitor 0
+    :geometry (geometry :x "0px" :y "0px" :width "640px" :height "1055px" :anchor "top right")
+    :stacking "bottom"
+    :exclusive false
+    (box :class "hub_base" :orientation "v" :space-evenly false :spacing 20
+        
+        ;; --- ROW 1: DASHBOARD HEADER ---
+        (box :class "cuadrante" :orientation "h" :space-evenly true :spacing 15
+            (box :orientation "v" :space-evenly false :valign "center" :halign "center" :hexpand true
+                (label :class "pill_title" :text "TIME")
+                (label :class "hub_time" :text time)
+                (label :class "hub_date" :text date))
+
+            (box :orientation "v" :space-evenly false :valign "center" :halign "center" :hexpand true
+                (label :class "pill_title" :text "ATMOSPHERE")
+                (label :class "hub_clima" :text weather_status))
+        )
+
+        ;; --- ROW 2: CORE MODULES ---
+        (box :orientation "h" :space-evenly true :spacing 20 :vexpand true
+            
+            ;; MODULO DE AUDIO
+            (box :class "cuadrante" :orientation "v" :space-evenly false :valign "fill" :halign "fill" :hexpand true
+                (label :class "pill_title" :text "AUDIO")
+                
+                (box :halign "center" :class "album_cover" :style "background-image: url('${cover_art}');")
+                
+                (label :class "hub_song" :text scroll_song)
+                
+                (box :orientation "h" :halign "center" :spacing 25 :class "media_buttons"
+                    (button :onclick "playerctl previous" "󰒮")
+                    (button :onclick "playerctl play-pause" "󰐊")
+                    (button :onclick "playerctl next" "󰒭"))
+                
+                (box :orientation "h" :class "vol_control" :space-evenly false :spacing 15 :halign "center"
+                    (label :text "󰕾" :class "vol_icon")
+                    (scale :min 0 :max 101 :value volume_level :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%" :class "vol_slider"))
+                
+                (box :orientation "h" :class "audio_tabs" :space-evenly true :spacing 10
+                    (button :class "tab_btn" :onclick "alacritty -T 'Cava_EQ' -e cava &" "󰎇 EQ")
+                    (button :class "tab_btn" :onclick "alacritty -T 'Lyrics_UI' -e bash -c 'sptlrx; echo \"\"; echo \"[Motor finalizado. Presiona ENTER para salir]\"; read' &" "󰔶 LYRICS")
+                    
+                    ;; GATILLO CONECTADO A BLUETUITH
+                    (button :class "tab_btn" :onclick "alacritty -T 'BT_UI' -e bluetuith &" "󰂯 BT")
+                )
+            )
+
+            ;; MODULO DE TAREAS
+            (box :class "cuadrante" :orientation "v" :space-evenly false :valign "fill" :halign "fill" :hexpand true
+                (box :orientation "h" :space-evenly false :halign "fill" :class "task_header"
+                    (label :class "pill_title_task" :text "TASKS")
+                    (box :hexpand true)
+                    (button :class "task_btn" :onclick "~/.config/eww/scripts/tasks.sh edit &" "󰏫")
+                )
+                (box :orientation "v" :space-evenly false :spacing 8
+                    (for task in task_list
+                        (label :class "hub_task" :halign "start" :text "• ${task}")
+                    )
+                )
+            )
+        )
+    )
+)

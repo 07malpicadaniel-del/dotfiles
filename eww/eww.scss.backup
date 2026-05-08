@@ -1,0 +1,85 @@
+* { 
+    all: unset; 
+}
+
+/* Forzar transparencia absoluta */
+window, box { 
+    background-color: transparent; 
+    border: none; 
+    box-shadow: none; 
+}
+
+/* Estilos de Texto Flotante */
+.hora { 
+    font-family: "Advaita Sans", sans-serif; 
+    font-size: 180px; 
+    font-weight: 900; 
+    color: rgba(255, 255, 255, 0.95); 
+    text-shadow: 0px 8px 20px rgba(0, 0, 0, 0.7); 
+}
+
+.fecha { 
+    font-family: "Advaita Sans", sans-serif; 
+    font-size: 36px; 
+    font-weight: 500; 
+    color: rgba(220, 220, 220, 0.85); 
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.6); 
+    margin-top: -20px; 
+}
+
+.leika_brand { 
+    font-family: "Advaita Sans", sans-serif; 
+    font-size: 20px; 
+    font-weight: 700; 
+    color: rgba(255, 255, 255, 0.7); 
+    letter-spacing: 5px; 
+    margin-top: 15px; 
+    text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.8); 
+}
+
+.panel_lateral {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.seccion_clima, .seccion_musica, .seccion_agenda {
+    margin-bottom: 60px;
+}
+
+.titulo_seccion {
+    font-family: "Advaita Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.clima_info, .musica_info {
+    font-family: "Advaita Sans", sans-serif;
+    font-size: 24px;
+    color: white;
+    font-weight: 500;
+}
+
+.agenda_item {
+    font-family: "Advaita Sans", sans-serif;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+    halign: start;
+}
+
+/* Estilo para los botones del reproductor */
+.seccion_musica button {
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s;
+}
+
+.seccion_musica button:hover {
+    color: white;
+    text-shadow: 0px 0px 10px white;
+}
